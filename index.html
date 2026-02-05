@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hub Interactif MBA MSCH - CESAG</title>
+  <style>
+    :root {
+      --brand: #00853F;
+      --brand-dark: #006c31;
+      --accent: #F15A29;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #ef4444;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+    
+    header {
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: #fff; padding: 2rem 1.5rem; text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .container { max-width: 1100px; margin: -2rem auto 2rem; padding: 0 1rem; }
+
+    /* WIDGETS */
+    .top-widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .widget-card { background: var(--card); border-radius: 16px; padding: 1.2rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border: 1px solid var(--border); }
+    
+    .calendar-mini { text-align: center; display: flex; flex-direction: column; justify-content: center; }
+    .calendar-mini .day { font-size: 2.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .calendar-mini .month { text-transform: uppercase; font-weight: 700; color: var(--brand); font-size: 0.9rem; }
+
+    /* PROGRESS */
+    .progress-bar { height: 12px; background: #e5e7eb; border-radius: 10px; overflow: hidden; margin: 10px 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--brand), var(--accent)); width: 0%; transition: width 0.4s ease; }
+
+    /* ALERTS */
+    .alert-info { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.8rem; border-radius: 8px; font-size: 0.8rem; color: #92400e; margin-bottom: 1rem; }
+    .alert-danger { background: #fef2f2; border-left: 4px solid var(--danger); padding: 1rem; border-radius: 8px; font-size: 0.85rem; color: #991b1b; margin-bottom: 1.5rem; }
+
+    /* TABS */
+    .tabs { display: flex; overflow-x: auto; gap: 0.5rem; margin-bottom: 1.5rem; scrollbar-width: none; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+    .tab { padding: 0.8rem 1.2rem; background: #e5e7eb; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; color: var(--muted); white-space: nowrap; transition: 0.2s; }
+    .tab.active { background: var(--brand); color: #fff; }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+    /* ROADMAP STYLING */
+    .roadmap-container { display: flex; flex-direction: column; gap: 1rem; }
+    .month-row { display: flex; gap: 15px; border-left: 3px solid var(--border); padding-left: 20px; position: relative; padding-bottom: 20px; }
+    .month-row::before { content: ""; position: absolute; left: -9px; top: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--brand); border: 3px solid white; }
+    .month-label { min-width: 85px; font-weight: 800; color: var(--brand); font-size: 0.9rem; }
+    .month-content { flex: 1; background: white; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); }
+
+    /* MODULE CARDS */
+    .ue-section { margin-bottom: 2rem; }
+    .ue-title { font-size: 0.95rem; font-weight: 800; color: var(--brand); margin-bottom: 1rem; border-left: 4px solid var(--accent); padding-left: 10px; text-transform: uppercase; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    
+    .module-card { 
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; 
+      display: flex; align-items: flex-start; gap: 12px; transition: 0.2s; 
+    }
+    .module-card.completed { background: #f0fdf4; border-color: var(--brand); }
+
+    .cb-custom { width: 20px; height: 20px; cursor: pointer; accent-color: var(--brand); margin-top: 4px; }
+
+    .module-details { flex: 1; }
+    .code { font-size: 0.65rem; color: var(--brand); font-weight: 700; display: block; }
+    .title { font-size: 0.9rem; font-weight: 700; margin: 2px 0; color: var(--ink); line-height: 1.3; }
+    .dates { font-size: 0.75rem; color: var(--muted); }
+
+    .btn { padding: 0.8rem 1rem; border-radius: 10px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; border: none; transition: 0.2s; font-size: 0.9rem; }
+    .btn-pdf { background: var(--danger); color: white; }
+    .btn-wa { background: #25D366; color: white; }
+    .btn-teams { background: #6264A7; color: #fff; width: 100%; margin-top: 10px; }
+
+    .eval-box { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; }
+    .eval-item { background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .eval-item ul { list-style: none; padding-left: 0; font-size: 0.85rem; margin-top: 10px; }
+    .eval-item ul li::before { content: "✓ "; color: var(--brand); font-weight: bold; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (max-width: 600px) {
+        .eval-box { grid-template-columns: 1fr; }
+        .month-row { flex-direction: column; gap: 5px; }
+    }
+
+    @media print {
+        header, .tabs, .btn, .top-widgets, .alert-info, .alert-danger, #tools, .check-container, .action-bar { display: none !important; }
+        .tab-content { display: block !important; }
+        .module-card { border: 1px solid #ddd !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container" style="margin-bottom:0; box-shadow:none; background:transparent;">
+    <p>🎓 CESAG DAKAR • MBA MSCH</p>
+    <h1>Management Stratégique du Capital Humain</h1>
+    <p>Hub Interactif • Promotion 2025-2026</p>
+  </div>
+</header>
+
+<div class="container">
+  
+  <div class="top-widgets">
+    <div class="widget-card calendar-mini">
+        <div class="month" id="cal-month">---</div>
+        <div class="day" id="cal-day">--</div>
+        <div style="font-weight: 600; font-size: 0.7rem; color: var(--muted);" id="cal-year">----</div>
+    </div>
+    
+    <div class="widget-card">
+        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700;">
+            <span>MA PROGRESSION (60 CRÉDITS)</span>
+            <span id="prog-val" style="color: var(--accent);">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+        <div style="font-size: 0.7rem; color: var(--muted);">Cochez vos modules validés pour suivre votre progression.</div>
+    </div>
+  </div>
+
+  <div class="alert-danger">
+    <strong>⚠️ RÈGLES CRUCIALES :</strong>
+    <ul style="margin-left: 1.5rem; margin-top: 5px;">
+      <li><strong>WhatsApp :</strong> Interdiction formelle de déposer des supports de cours ou documents.</li>
+      <li><strong>Examens :</strong> Aucune réception par courrier électronique (mail) n'est autorisée.</li>
+      <li><strong>Moodle :</strong> Seules les activités marquées comme "évaluées" comptent pour la note.</li>
+    </ul>
+  </div>
+
+  <div class="alert-info">
+    <strong>📅 Note :</strong> Ce calendrier est <strong>prévisionnel</strong> et susceptible de changements.
+  </div>
+
+  <div class="action-bar" style="display: flex; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap;">
+    <button class="btn btn-pdf" onclick="window.print()">📥 Exporter PDF</button>
+    <a href="https://chat.whatsapp.com/KQ0VVDdyX1CC8Hygnun1B9" target="_blank" class="btn btn-wa">💬 Rejoindre WhatsApp</a>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" onclick="showTab('roadmap', this)">🗓️ Roadmap Mensuelle</button>
+    <button class="tab" onclick="showTab('s1', this)">📚 Semestre 1</button>
+    <button class="tab" onclick="showTab('s2', this)">📚 Semestre 2</button>
+    <button class="tab" onclick="showTab('tools', this)">📹 Infos & Vidéo</button>
+  </nav>
+
+  <div id="roadmap" class="tab-content active">
+    <div class="roadmap-container" id="roadmap-list"></div>
+  </div>
+
+  <div id="s1" class="tab-content"></div>
+
+  <div id="s2" class="tab-content"></div>
+
+  <div id="tools" class="tab-content">
+    <div class="widget-card" style="margin-bottom:1rem;">
+      <h3>📊 Système d'Évaluation (FOAD)</h3>
+      <div class="eval-box">
+        <div class="eval-item">
+          <strong style="color:var(--brand)">40% - Contrôle Continu</strong>
+          <ul>
+            <li>Pré-test (si prévu)</li>
+            <li>Quiz formatifs et sommatifs</li>
+            <li>Forums de discussion évalués</li>
+            <li>Devoirs (Moodle)</li>
+          </ul>
+        </div>
+        <div class="eval-item">
+          <strong style="color:var(--accent)">60% - Examen Final</strong>
+          <ul>
+            <li>Surveillance Teams obligatoire</li>
+            <li>Webcam activée en permanence</li>
+            <li>Respect du calendrier officiel</li>
+            <li>Connexion anticipée au lien</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:15px; font-size:0.85rem; color:var(--muted); background:#f1f5f9; padding:10px; border-radius:8px;">
+        <strong>📌 Rappels FOAD :</strong> Achèvement conditionné des activités • Fermeture automatique après période prévue • Suivi régulier sur Moodle requis • Salle Teams permanente pour support technique.
+      </div>
+    </div>
+
+    <div class="widget-card" style="border-left: 6px solid #6264A7; margin-bottom:1rem;">
+      <h3>🎥 Salle Virtuelle / Support ( En cas de non disponibilité de BIGBLUBUTTON)</h3>
+      <a href="https://teams.microsoft.com/l/meetup-join/19%3ameeting_YTY3MTUzM2ItNTY1ZC00NmMxLWFhNGYtZjc2ZTY0MWFjMDUw%40thread.v2/0?context=%7b%22Tid%22%3a%2207bc7abe-6e9d-4683-bdc4-aab1418606f2%22%2c%22Oid%22%3a%22f4fcd75f-f144-4188-a7c3-f0496ede9edf%22%7d" class="btn btn-teams">Rejoindre la salle</a>
+    </div>
+
+    <div class="widget-card" style="border-left: 6px solid var(--accent); margin-bottom:1rem;">
+      <h3>📹 Surveillance Examens (OBLIGATOIRE POUR LES EXAMENS FINAUX)</h3>
+      <a href="https://teams.microsoft.com/l/meetup-join/19%3ameeting_ZWI4ZGYwMTEtZWJhZC00MjU5LWIzMjItNjhjMTI4Y2ZlMTQ4%40thread.v2/0?context=%7b%22Tid%22%3a%2207bc7abe-6e9d-4683-bdc4-aab1418606f2%22%2c%22Oid%22%3a%22f4fcd75f-f144-4188-a7c3-f0496ede9edf%22%7d" class="btn btn-teams" style="background:var(--accent)">Accéder à la surveillance</a>
+    </div>
+
+    <div class="widget-card" style="text-align: center;">
+      <h3>⚙️ Testeur Webcam</h3>
+      <video id="video" autoplay playsinline style="width:100%; border-radius:10px; display:none; margin:10px 0; background:#000;"></video>
+      <button class="btn btn-teams" id="start-camera">Lancer le Test Caméra</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// DONNÉES COMPLÈTES MBA MSCH 
+const MODULES = [
+  // S1
+  { s: 1, m: 1, ue: "UE 1.1 Comptabilité finance", id: "MBAGRH111", t: "Comptabilité générale", c: 2, start: "2026-02-06", end: "2026-03-08" },
+  { s: 1, m: 2, ue: "UE 1.1 Comptabilité finance", id: "MBAGRH112", t: "Comptabilité Analytique", c: 1, start: "2026-03-09", end: "2026-04-08" },
+  { s: 1, m: 3, ue: "UE 1.1 Comptabilité finance", id: "MBAGRH113", t: "Finance d'entreprise", c: 1, start: "2026-04-09", end: "2026-05-09" },
+  { s: 1, m: 3, ue: "UE 1.2 Enseignements Propédeutiques", id: "MBAGRH121", t: "Administration du Personnel", c: 2, start: "2026-04-09", end: "2026-05-09" },
+  { s: 1, m: 4, ue: "UE 1.2 Enseignements Propédeutiques", id: "MBAGRH124", t: "Condition de Travail et Qualité de Vie", c: 1, start: "2026-05-10", end: "2026-06-09" },
+  { s: 1, m: 4, ue: "UE 1.2 Enseignements Propédeutiques", id: "MBAGRH125", t: "Gestion des Compétences", c: 2, start: "2026-05-10", end: "2026-06-09" },
+  { s: 1, m: 5, ue: "UE 1.2 Enseignements Propédeutiques", id: "MBAGRH126", t: "Communication Organisationnelle", c: 1, start: "2026-05-10", end: "2026-06-09" },
+  { s: 1, m: 1, ue: "UE 1.3 Droit Social", id: "MBAGRH131", t: "Conventions Internationales (CIT)", c: 2, start: "2026-02-06", end: "2026-03-08" },
+  { s: 1, m: 2, ue: "UE 1.3 Droit Social", id: "MBAGRH132", t: "Droit de la Sécurité Sociale", c: 2, start: "2026-03-09", end: "2026-04-08" },
+  { s: 1, m: 5, ue: "UE 1.3 Droit Social", id: "MBAGRH133", t: "Normalisation et Management de la Qualité", c: 2, start: "2026-05-10", end: "2026-06-09" },
+  { s: 1, m: 6, ue: "UE 1.3 Droit Social", id: "MBAGRH134", t: "Droit du Travail", c: 1, start: "2026-06-10", end: "2026-07-10" },
+  { s: 1, m: 6, ue: "UE 1.4 Audit Social et Contrôle de Gestion", id: "MBAGRH141", t: "Contrôle de Gestion Sociale", c: 2, start: "2026-06-10", end: "2026-07-10" },
+  { s: 1, m: 7, ue: "UE 1.4 Audit Social et Contrôle de Gestion", id: "MBAGRH142", t: "Audit Social et Audit de la RSE", c: 2, start: "2026-07-11", end: "2026-08-09" },
+  { s: 1, m: 7, ue: "UE 1.4 Audit Social et Contrôle de Gestion", id: "MBAGRH143", t: "Bilan Social", c: 2, start: "2026-07-11", end: "2026-08-09" },
+  { s: 1, m: 7, ue: "UE 1.5 Management des Hommes", id: "MBAGRH151", t: "Management de la Formation", c: 1, start: "2026-07-11", end: "2026-08-09" },
+  { s: 1, m: 8, ue: "UE 1.5 Management des Hommes", id: "MBAGRH152", t: "Théorie des organisations", c: 1, start: "2026-08-10", end: "2026-09-09" },
+  { s: 1, m: 8, ue: "UE 1.5 Management des Hommes", id: "MBAGRH153", t: "Appréciation des Performances", c: 1, start: "2026-08-10", end: "2026-09-09" },
+  { s: 1, m: 8, ue: "UE 1.5 Management des Hommes", id: "MBAGRH153b", t: "Recrutement & Intégration", c: 1, start: "2026-08-10", end: "2026-09-09" },
+  { s: 1, m: 9, ue: "UE 1.5 Management des Hommes", id: "MBAGRH154", t: "Management des Rémunérations", c: 2, start: "2026-09-10", end: "2026-10-10" },
+  { s: 1, m: 9, ue: "UE 1.5 Management des Hommes", id: "MBAGRH155", t: "Logiciel Spécialisé de Paie", c: 1, start: "2026-09-10", end: "2026-10-10" },
+
+  // S2
+  { s: 2, m: 9, ue: "UE 2.1 Stratégie & Changement Organisationnel", id: "MBAGRH211", t: "Stratégie & GRH", c: 2, start: "2026-09-10", end: "2026-10-10" },
+  { s: 2, m: 10, ue: "UE 2.1 Stratégie & Changement Organisationnel", id: "MBAGRH212", t: "Diagnostic Organisationnel", c: 2, start: "2026-10-11", end: "2026-11-10" },
+  { s: 2, m: 10, ue: "UE 2.1 Stratégie & Changement Organisationnel", id: "MBAGRH213", t: "GPEC", c: 2, start: "2026-10-11", end: "2026-11-10" },
+  { s: 2, m: 10, ue: "UE 2.2 Gestion Internationale des RH", id: "MBAGRH221", t: "Environnement Eco International", c: 1, start: "2026-10-11", end: "2026-11-10" },
+  { s: 2, m: 11, ue: "UE 2.2 Gestion Internationale des RH", id: "MBAGRH222", t: "Mobilité Internationale RH", c: 2, start: "2026-11-11", end: "2026-12-11" },
+  { s: 2, m: 11, ue: "UE 2.2 Gestion Internationale des RH", id: "MBAGRH223", t: "Management Interculturel", c: 1, start: "2026-11-11", end: "2026-12-11" },
+  { s: 2, m: 11, ue: "UE 2.2 Gestion Internationale des RH", id: "MBAGRH224", t: "E-GRH", c: 1, start: "2026-11-11", end: "2026-12-11" },
+  { s: 2, m: 12, ue: "UE 2.3 Métier de Consultant en GRH", id: "MBAGRH231", t: "Cabinet Conseil GRH", c: 2, start: "2026-12-12", end: "2027-01-11" },
+  { s: 2, m: 12, ue: "UE 2.3 Métier de Consultant en GRH", id: "MBAGRH232", t: "Mission Intervention GRH", c: 1, start: "2026-12-12", end: "2027-01-11" },
+  { s: 2, m: 12, ue: "UE 2.3 Métier de Consultant en GRH", id: "MBAGRH233", t: "Conception & Conduite Projet", c: 2, start: "2026-12-12", end: "2027-01-11" },
+  { s: 2, m: 13, ue: "UE 2.4 Développement Personnel", id: "MBAGRH241", t: "Dév. Personnel & Professionnel", c: 1, start: "2027-01-12", end: "2027-02-11" },
+  { s: 2, m: 13, ue: "UE 2.4 Développement Personnel", id: "MBAGRH243", t: "Simulation d'Entreprise", c: 2, start: "2027-01-12", end: "2027-02-11" },
+  { s: 2, m: 3, ue: "UE 2.4 Développement Personnel", id: "MBAGRH244", t: "Anglais des Affaires", c: 3, start: "2026-04-09", end: "2026-05-09" },
+  { s: 2, m: 13, ue: "UE 2.5 Stage & Mémoire", id: "MBAGRH251", t: "Stage et Mémoire", c: 6, start: "2027-02-12", end: "2027-06-12" }
+];
+
+function showTab(id, el) {
+  document.querySelectorAll('.tab-content, .tab').forEach(x => x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+function updateProgress() {
+    const checks = document.querySelectorAll('.cb-custom');
+    let uniqueDone = new Set();
+    
+    checks.forEach(c => {
+        const linkedChecks = document.querySelectorAll(`input[id="${c.id}"]`);
+        if(c.checked) {
+            uniqueDone.add(c.id);
+            linkedChecks.forEach(lc => {
+              lc.checked = true;
+              lc.closest('.module-card').classList.add('completed');
+            });
+            localStorage.setItem(c.id, "true");
+        } else {
+            linkedChecks.forEach(lc => {
+              lc.checked = false;
+              lc.closest('.module-card').classList.remove('completed');
+            });
+            localStorage.removeItem(c.id);
+        }
+    });
+    
+    const totalCreditsDone = Array.from(uniqueDone).reduce((acc, id) => {
+      const mod = MODULES.find(m => m.id === id);
+      return acc + (mod ? mod.c : 0);
+    }, 0);
+    
+    const p = Math.round((totalCreditsDone/60)*100);
+    document.getElementById('prog-fill').style.width = p + '%';
+    document.getElementById('prog-val').textContent = p + '%';
+}
+
+function init() {
+  const now = new Date();
+  const monthsFr = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+  document.getElementById('cal-month').textContent = monthsFr[now.getMonth()];
+  document.getElementById('cal-day').textContent = now.getDate();
+  document.getElementById('cal-year').textContent = now.getFullYear();
+
+  const containers = { 1: document.getElementById('s1'), 2: document.getElementById('s2') };
+  const roadmapList = document.getElementById('roadmap-list');
+
+  const byMonth = MODULES.reduce((acc, m) => {
+    if (!acc[m.m]) acc[m.m] = [];
+    acc[m.m].push(m);
+    return acc;
+  }, {});
+
+  Object.keys(byMonth).sort((a,b) => a-b).forEach(m => {
+    const row = document.createElement('div');
+    row.className = 'month-row';
+    let modulesHtml = byMonth[m].map(mod => {
+        const saved = localStorage.getItem(mod.id) === "true";
+        return `
+        <div class="module-card ${saved ? 'completed' : ''}" style="margin-bottom:8px;">
+          <input type="checkbox" class="cb-custom" id="${mod.id}" data-credits="${mod.c}" onchange="updateProgress()" ${saved ? 'checked' : ''}>
+          <div class="module-details">
+            <div class="title" style="font-size:0.85rem;">${mod.t}</div>
+            <div class="dates" style="font-size:0.7rem;">${mod.id} • ${mod.c} Crédits</div>
+          </div>
+        </div>`;
+    }).join('');
+    row.innerHTML = `<div class="month-label">MOIS ${m}</div><div class="month-content">${modulesHtml}</div>`;
+    roadmapList.appendChild(row);
+  });
+
+  const grouped = MODULES.reduce((acc, m) => {
+    if (!acc[m.ue]) acc[m.ue] = [];
+    acc[m.ue].push(m);
+    return acc;
+  }, {});
+
+  for (const ue in grouped) {
+    const sem = grouped[ue][0].s;
+    const section = document.createElement('div');
+    section.className = 'ue-section';
+    section.innerHTML = `<div class="ue-title">${ue}</div><div class="grid"></div>`;
+    const grid = section.querySelector('.grid');
+
+    grouped[ue].forEach(m => {
+      const saved = localStorage.getItem(m.id) === "true";
+      grid.innerHTML += `
+        <div class="module-card ${saved ? 'completed' : ''}">
+          <input type="checkbox" class="cb-custom" id="${m.id}" data-credits="${m.c}" onchange="updateProgress()" ${saved ? 'checked' : ''}>
+          <div class="module-details">
+            <span class="code">${m.id} • ${m.c} Crédits</span>
+            <div class="title">${m.t}</div>
+            <div class="dates">📅 ${new Date(m.start).toLocaleDateString()} - ${new Date(m.end).toLocaleDateString()}</div>
+          </div>
+        </div>`;
+    });
+    containers[sem].appendChild(section);
+  }
+  updateProgress();
+}
+
+const camBtn = document.getElementById('start-camera');
+const video = document.getElementById('video');
+camBtn.onclick = async () => {
+  if (video.style.display === 'none') {
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: true });
+      video.srcObject = s; video.style.display = 'block';
+      camBtn.textContent = "Arrêter";
+    } catch (e) { alert("Caméra non accessible."); }
+  } else {
+    video.srcObject.getTracks().forEach(t => t.stop());
+    video.style.display = 'none';
+    camBtn.textContent = "Lancer le Test";
+  }
+};
+
+init();
+</script>
+</body>
+</html>
