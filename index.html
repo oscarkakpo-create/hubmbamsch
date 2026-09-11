@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Planning MBA MSCH - CESAG ONLINE</title>
+  <title>Hub Interactif MBA MSCH - CESAG</title>
   <style>
     :root {
       --brand: #00853F;
@@ -43,32 +43,6 @@
     /* ALERTS */
     .alert-info { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.8rem; border-radius: 8px; font-size: 0.8rem; color: #92400e; margin-bottom: 1rem; }
     .alert-danger { background: #fef2f2; border-left: 4px solid var(--danger); padding: 1rem; border-radius: 8px; font-size: 0.85rem; color: #991b1b; margin-bottom: 1.5rem; }
-
-    /* PLANNING HEBDOMADAIRE */
-    .weekly-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-    .weekly-head h2 { color: var(--brand); font-size: 1.25rem; }
-    .weekly-period { color: var(--muted); font-size: 0.8rem; font-weight: 700; }
-    .weekly-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .session-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; display: flex; gap: 1rem; }
-    .session-date { flex: 0 0 92px; min-height: 104px; background: #f0fdf4; border: 1px solid var(--brand); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--brand); }
-    .session-date span { font-size: 0.65rem; font-weight: 800; }
-    .session-date strong { font-size: 2rem; line-height: 1.05; }
-    .session-details { flex: 1; min-width: 0; }
-    .session-details h3 { font-size: 0.95rem; line-height: 1.35; margin: 0.25rem 0 0.65rem; }
-    .session-meta { color: var(--muted); font-size: 0.78rem; margin-bottom: 0.25rem; }
-    .session-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
-    .session-actions .btn { padding: 0.55rem 0.75rem; font-size: 0.78rem; }
-    .btn-moodle { background: var(--brand); color: #fff; }
-    .btn-room { background: var(--accent); color: #fff; }
-    .notice-section { margin-top: 1.5rem; }
-    .notice-section > h3 { color: var(--brand); margin-bottom: 0.8rem; }
-    .notice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
-    .notice-card { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--muted); border-radius: 12px; padding: 1rem; font-size: 0.82rem; }
-    .notice-card h4 { margin-bottom: 0.45rem; font-size: 0.9rem; }
-    .notice-card ul { margin: 0.5rem 0 0 1.1rem; }
-    .notice-card.intercohort { border-left-color: var(--accent); }
-    .notice-card.urgent { border-left-color: var(--danger); }
-    .notice-card.audit { border-left-color: var(--brand); }
 
     /* TABS */
     .tabs { display: flex; overflow-x: auto; gap: 0.5rem; margin-bottom: 1.5rem; scrollbar-width: none; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
@@ -116,13 +90,8 @@
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     @media (max-width: 600px) {
-        .eval-box, .weekly-grid, .notice-grid { grid-template-columns: 1fr; }
+        .eval-box { grid-template-columns: 1fr; }
         .month-row { flex-direction: column; gap: 5px; }
-        .weekly-head { align-items: flex-start; flex-direction: column; }
-        .session-card { flex-direction: column; }
-        .session-date { flex: auto; min-height: auto; padding: 0.65rem; flex-direction: row; gap: 0.45rem; }
-        .session-date strong { font-size: 1.25rem; }
-        .session-actions .btn { flex: 1; }
     }
 
     @media print {
@@ -171,7 +140,7 @@
   </div>
 
   <div class="alert-info">
-    <strong>📅 Note :</strong> Ce site de planning est encore en <strong>phase expérimentale</strong>. Le calendrier reste prévisionnel et susceptible de changements.
+    <strong>📅 Note :</strong> Ce calendrier est <strong>prévisionnel</strong> et susceptible de changements.
   </div>
 
   <div class="action-bar" style="display: flex; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap;">
@@ -180,114 +149,13 @@
   </div>
 
   <nav class="tabs">
-    <button class="tab active" onclick="showTab('planning', this)">📅 Planning hebdomadaire</button>
-    <button class="tab" onclick="showTab('roadmap', this)">🗓️ Roadmap Mensuelle</button>
+    <button class="tab active" onclick="showTab('roadmap', this)">🗓️ Roadmap Mensuelle</button>
     <button class="tab" onclick="showTab('s1', this)">📚 Semestre 1</button>
     <button class="tab" onclick="showTab('s2', this)">📚 Semestre 2</button>
     <button class="tab" onclick="showTab('tools', this)">📹 Infos & Vidéo</button>
   </nav>
 
-  <div id="planning" class="tab-content active">
-    <section class="widget-card">
-      <div class="weekly-head">
-        <div>
-          <div class="weekly-period">MBA MSCH • HORAIRES GMT</div>
-          <h2>Semaine du 14 au 20 septembre 2026</h2>
-        </div>
-        <div class="weekly-period">4 séances</div>
-      </div>
-
-      <div class="weekly-grid">
-        <article class="session-card">
-          <div class="session-date"><span>LUNDI</span><strong>14</strong><span>SEPTEMBRE 2026</span></div>
-          <div class="session-details">
-            <span class="code">MBA MSCH • COURS • MBAGRH152</span>
-            <h3>Théorie des organisations</h3>
-            <div class="session-meta">🕕 18h00–20h00 GMT</div>
-            <div class="session-meta">👤 DR SOULEYMANE BOUSSO</div>
-            <div class="session-actions">
-              <a href="https://formations.cesagonline.com/course/view.php?id=1262" target="_blank" rel="noopener noreferrer" class="btn btn-moodle">Moodle</a>
-              <a href="https://formations.cesagonline.com/mod/bigbluebuttonbn/view.php?id=29063" target="_blank" rel="noopener noreferrer" class="btn btn-room">Salle virtuelle</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="session-card">
-          <div class="session-date"><span>MARDI</span><strong>15</strong><span>SEPTEMBRE 2026</span></div>
-          <div class="session-details">
-            <span class="code">MBA MSCH • COURS • MBAGRH153</span>
-            <h3>Appréciation des performances du personnel</h3>
-            <div class="session-meta">🕕 18h00–20h00 GMT</div>
-            <div class="session-meta">👤 MME FELICIENNE KOUESSI</div>
-            <div class="session-actions">
-              <a href="https://formations.cesagonline.com/course/view.php?id=1263" target="_blank" rel="noopener noreferrer" class="btn btn-moodle">Moodle</a>
-              <a href="https://formations.cesagonline.com/mod/bigbluebuttonbn/view.php?id=27729" target="_blank" rel="noopener noreferrer" class="btn btn-room">Salle virtuelle</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="session-card">
-          <div class="session-date"><span>JEUDI</span><strong>17</strong><span>SEPTEMBRE 2026</span></div>
-          <div class="session-details">
-            <span class="code">MBA MSCH • COURS • MBAGRH152</span>
-            <h3>Théorie des organisations</h3>
-            <div class="session-meta">🕕 18h00–20h00 GMT</div>
-            <div class="session-meta">👤 DR SOULEYMANE BOUSSO</div>
-            <div class="session-actions">
-              <a href="https://formations.cesagonline.com/course/view.php?id=1262" target="_blank" rel="noopener noreferrer" class="btn btn-moodle">Moodle</a>
-              <a href="https://formations.cesagonline.com/mod/bigbluebuttonbn/view.php?id=29063" target="_blank" rel="noopener noreferrer" class="btn btn-room">Salle virtuelle</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="session-card">
-          <div class="session-date"><span>VENDREDI</span><strong>18</strong><span>SEPTEMBRE 2026</span></div>
-          <div class="session-details">
-            <span class="code">MBA MSCH • COURS • MBAGRH243</span>
-            <h3>Simulation d’entreprises</h3>
-            <div class="session-meta">🕕 18h00–20h00 GMT</div>
-            <div class="session-meta">👤 DR HERVE FOYANG FOYANG</div>
-            <div class="session-actions">
-              <a href="https://formations.cesagonline.com/course/view.php?id=1279" target="_blank" rel="noopener noreferrer" class="btn btn-moodle">Moodle</a>
-              <a href="https://formations.cesagonline.com/mod/bigbluebuttonbn/view.php?id=18730" target="_blank" rel="noopener noreferrer" class="btn btn-room">Salle virtuelle</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="notice-section">
-      <h3>Informations importantes</h3>
-      <div class="notice-grid">
-        <article class="notice-card intercohort">
-          <h4>🤝 Simulation d’entreprises — MBA MSCH × MBA AG</h4>
-          <p>Ce module inter-cohortes repose fortement sur le travail en équipe. Avant la première rencontre, lisez les documents du cours et réalisez le premier travail demandé.</p>
-          <ul>
-            <li>Participation effective aux séances</li>
-            <li>Implication dans les travaux collectifs</li>
-            <li>Contribution individuelle de chaque participant</li>
-          </ul>
-        </article>
-
-        <article class="notice-card urgent">
-          <h4>⚠️ EXAMEN À VENIR — GESTION DES COMPÉTENCES</h4>
-          <p>L’examen est prévu au cours de la semaine du lundi 21 septembre 2026. Commencez dès maintenant vos révisions ; la date précise, l’horaire et le lien seront communiqués ultérieurement.</p>
-        </article>
-
-        <article class="notice-card audit">
-          <h4>📤 Audit social et audit de la RSE</h4>
-          <p>Un espace Moodle sera mis à disposition pour le dépôt des travaux finaux. Le dépôt Moodle restera obligatoire même si l’enseignant demande également une transmission par courriel.</p>
-        </article>
-
-        <article class="notice-card">
-          <h4>✅ Quiz en attente</h4>
-          <p>Pensez à finaliser les quiz encore en attente dans vos différents modules.</p>
-        </article>
-      </div>
-    </section>
-  </div>
-
-  <div id="roadmap" class="tab-content">
+  <div id="roadmap" class="tab-content active">
     <div class="roadmap-container" id="roadmap-list"></div>
   </div>
 
